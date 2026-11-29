@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RustLab — Lightweight Offline Data Science IDE</title>
+  <link rel="stylesheet" href="vendor/bootstrap.min.css" />
+  <link rel="stylesheet" href="vendor/leaflet.min.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/ide.css" />
+</head>
+<body>
+  <!-- Top Navbar (Icon-compact toolbar for dense actions) -->
+  <nav class="navbar navbar-expand-lg border-bottom px-3 py-2 app-navbar">
+    <div class="d-flex align-items-center gap-2">
+      <div class="brand-logo d-flex align-items-center justify-content-center" id="btnHomeHub"
+        title="Back to Project Hub" style="cursor:pointer;">
+        <svg width="26" height="26" viewBox="0 0 64 64" fill="none">
+          <rect x="2" y="2" width="60" height="60" rx="14" fill="url(#rlGrad)" stroke="#f97316" stroke-width="2.5" />
+          <defs>
+            <linearGradient id="rlGrad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#0f172a" />
+              <stop offset="100%" stop-color="#1e3a8a" />
+            </linearGradient>
+          </defs>
+          <path d="M26 14V25L14 46L17 50H47L50 46L38 25V14" stroke="#f97316" stroke-width="3.2" stroke-linecap="round"
+            stroke-linejoin="round" />
+          <line x1="23" y1="14" x2="41" y2="14" stroke="#fb923c" stroke-width="3.5" stroke-linecap="round" />
+          <rect x="22" y="39" width="5" height="8" rx="1" fill="#38bdf8" />
+          <rect x="29.5" y="34" width="5" height="13" rx="1" fill="#34d399" />
+          <rect x="37" y="37" width="5" height="10" rx="1" fill="#fbbf24" />
+          <line x1="24.5" y1="32" x2="32" y2="27" stroke="#e2e8f0" stroke-width="1.5" />
+          <line x1="32" y1="27" x2="39.5" y2="30.5" stroke="#e2e8f0" stroke-width="1.5" />
+          <circle cx="24.5" cy="32" r="2.6" fill="#38bdf8" />
+          <circle cx="32" cy="27" r="2.6" fill="#fbbf24" />
+          <circle cx="39.5" cy="30.5" r="2.6" fill="#34d399" />
+        </svg>
+      </div>
+      <div>
+        <span class="fw-bold tracking-tight fs-6">Rust<span style="color:#f97316;">Lab</span></span>
+        <span id="activeProjectBadge"
+          class="badge bg-warning-subtle text-warning-emphasis ms-1 small-badge d-none">Untitled.rlab</span>
+      </div>
+    </div>
+
+    <!-- Integrated IDE Menu Bar (left) + Compact Toolbar (right) -->
+    <div id="navbarActions" class="d-flex align-items-center gap-1 flex-grow-1 ms-2"></div>
+  </nav>
+
+  <!-- Slim Top Busy Bar (tab switch, pagination, analysis) -->
+  <div id="topBusyBar" class="top-busy-bar d-none">
+    <div class="top-busy-runner"></div>
+  </div>
+
+  <!-- Main Workbench Shell: Activity Bar | Left Explorer | Center + Bottom Drawer | Right Dataset/Assistant -->
+  <div class="app-shell">
+    <nav id="activityBar" class="activity-bar" aria-label="IDE Activity Bar"></nav>
+
+    <!-- Left Primary Sidebar: Pure Workspace File Explorer (collapsed on clean startup) -->
+    <aside id="appSidebar" class="app-sidebar border-end d-flex flex-column collapsed">
+      <div class="px-2 py-2 border-bottom d-flex align-items-center justify-content-between" style="background:var(--ide-tabbar-bg);">
+        <span class="tiny-label text-uppercase text-muted fw-semibold">Explorer</span>
+        <div class="d-flex align-items-center gap-1">
+          <button id="btnIdeOpenFolder" type="button" class="ide-tb-icon" style="width:22px;height:22px;" title="Open Workspace Folder">&#128194;</button>
+          <button id="btnIdeNewFileSide" type="button" class="ide-tb-icon" style="width:22px;height:22px;" title="New File">+</button>
+          <button id="btnIdeRefreshFolder" type="button" class="ide-tb-icon" style="width:22px;height:22px;" title="Refresh Explorer">&#8635;</button>
+          <button id="btnIdeCloseFolder" type="button" class="ide-tb-icon" style="width:22px;height:22px;" title="Close Folder / Clear Explorer">&times;</button>
+        </div>
+      </div>
+      <div id="sidebarFilesWrap" class="flex-grow-1 d-flex flex-column overflow-hidden">
+        <div class="px-2 py-1 border-bottom tiny-label text-truncate text-muted fw-semibold" id="ideFolderLabel">No folder open</div>
+        <div id="sidebarFilesTree" class="flex-grow-1 overflow-auto p-2">
+          <div class="text-muted small mb-2">Open a folder, data/script file, or <code>.rlab</code> project:</div>
+          <button type="button" class="btn btn-primary btn-sm w-100 mb-1" onclick="window.RLIdeFiles.openFolder()">Open Workspace Folder</button>
+          <button type="button" class="btn btn-outline-primary btn-sm w-100 mb-1" onclick="window.RL.$('btnOpenFile').click()">Open File (Data / Script)</button>
+          <button type="button" class="btn btn-outline-secondary btn-sm w-100 mb-1" onclick="window.RL.$('menuOpenProject').click()">Open Project (.rlab)</button>
+          <button type="button" class="btn btn-outline-secondary btn-sm w-100" onclick="window.RLIdeFiles.promptNewFile()">New File (.py / .R / .sql / ...)</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Center Workbench: Top (Editor / Data Studio) + Bottom Collapsible Console Drawer -->
+    <main class="app-main d-flex flex-column overflow-hidden">
+      <div id="ideMainSplit">
+        <section id="idePane" class="d-none"></section>
+        <div id="ideResizer" class="d-none" title="Drag to resize editor width"></div>
+        <div id="studioWrap">
+          <div id="emptyState" class="flex-grow-1 overflow-auto p-4"></div>
+          <div id="blankProjectView" class="flex-grow-1 overflow-auto p-4 d-none"></div>
+          <div id="workspace" class="flex-grow-1 d-flex flex-column overflow-hidden d-none"></div>
+          <div id="docWorkspace" class="flex-grow-1 d-flex flex-column overflow-hidden d-none"></div>
+        </div>
+      </div>
+      <!-- VS Code-style Bottom Console & Output Drawer (Ctrl+`) -->
+      <div id="bottomResizer" class="bottom-resizer d-none" title="Drag to resize console height"></div>
+      <section id="bottomPanel" class="bottom-panel collapsed" aria-label="Console & Output"></section>
+    </main>
+
+    <!-- Right Secondary Sidebar: Active Dataset & Columns | Local Data Assistant (collapsed on startup) -->
+    <aside id="rightAssistantPane" class="right-assistant-pane collapsed" aria-label="Inspector & Assistant">
+      <div class="d-flex align-items-center justify-content-between border-bottom px-2" style="background:var(--ide-tabbar-bg);height:32px;">
+        <div class="d-flex align-items-center h-100">
+          <button id="rightTabDataset" type="button" class="right-pane-tab active">Dataset <span id="colCountBadge" class="badge rounded-pill text-bg-secondary ms-1" style="font-size:0.62rem;">0</span></button>
+          <button id="rightTabAssistant" type="button" class="right-pane-tab">Assistant</button>
+        </div>
+        <button id="btnCloseRightPane" type="button" class="ide-tb-icon" title="Hide Right Panel">&times;</button>
+      </div>
+
+      <!-- Right Tab 1: Active Dataset Info + Columns Schema -->
+      <div id="rightDatasetBody" class="flex-grow-1 d-flex flex-column overflow-hidden">
+        <div class="p-2 px-3 border-bottom">
+          <div class="d-flex justify-content-between align-items-center mb-1">
+            <span class="text-uppercase text-muted fw-semibold tiny-label">Active Dataset</span>
+            <span id="badgeFormat" class="badge bg-primary-subtle text-primary-emphasis d-none">CSV</span>
+          </div>
+          <div id="datasetName" class="fw-semibold text-truncate small">No file loaded</div>
+          <div id="datasetShape" class="text-muted small">—</div>
+          <div id="truncatedAlert" class="alert alert-warning py-1 px-2 mt-2 mb-0 small d-none"></div>
+          <div id="fileOptionsBox" class="mt-2 pt-2 border-top d-none">
+            <div id="sheetSelectorWrap" class="mb-2 d-none">
+              <label class="form-label tiny-label text-muted mb-1">Excel Sheet</label>
+              <select id="sheetSelect" class="form-select form-select-sm"></select>
+            </div>
+            <div class="form-check form-switch small mb-0">
+              <input class="form-check-input" type="checkbox" id="chkHasHeader" checked />
+              <label class="form-check-label" for="chkHasHeader">First row as header</label>
+            </div>
+          </div>
+        </div>
+        <div id="sidebarColumns" class="flex-grow-1 overflow-auto p-2">
+          <div class="text-muted small p-2">Open a file to inspect columns &amp; drag variables.</div>
+        </div>
+      </div>
+
+      <!-- Right Tab 2: Local Data Assistant (mounted by modals_extra.js) -->
+      <div id="rightAssistantBody" class="flex-grow-1 d-flex flex-column overflow-hidden d-none"></div>
+    </aside>
+  </div>
+
+  <!-- IDE Bottom Status Bar (VS Code / RStudio style) -->
+  <footer id="ideStatusBar" class="ide-statusbar">
+    <div class="d-flex align-items-center h-100">
+      <span class="sb-item fw-semibold" id="sbProject">RustLab IDE</span>
+      <span class="sb-item" id="sbShape">Ready</span>
+      <span class="sb-item" id="sbFormat"></span>
+    </div>
+    <div class="d-flex align-items-center h-100">
+      <span class="sb-item" id="sbCursor">Ln 1, Col 1</span>
+      <span class="sb-item clickable" id="sbLang" title="Switch Language (English / Indonesia)">EN</span>
+      <span class="sb-item">UTF-8</span>
+      <span class="sb-item">Offline</span>
+    </div>
+  </footer>
+
+  <!-- Dynamic Modals, Toast, and Overlays Mount Point -->
+  <div id="overlaysMount"></div>
+
+  <script src="vendor/bootstrap.bundle.min.js"></script>
+  <script src="vendor/chart.umd.min.js"></script>
+  <script src="vendor/leaflet.min.js"></script>
+  <script src="js/icons.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/views_shell.js"></script>
+  <script src="js/views_data.js"></script>
+  <script src="js/views_tools.js"></script>
+  <script src="js/views_stats.js"></script>
+  <script src="js/views_sql.js"></script><script src="js/views_ml.js"></script><script src="js/views_workflow.js"></script><script src="js/views_ide.js"></script>
+  <script src="js/modals_extra.js"></script>
+  <script src="js/settings.js"></script>
+  <script src="js/agent.js"></script>
+  <script src="js/graph.js"></script>
+  <script src="js/map.js"></script>
+  <script src="js/spatial.js"></script>
+  <script src="js/docs.js"></script>
+  <script src="js/sort_table.js"></script>
+  <script src="js/dnd.js"></script>
+  <script src="js/table.js"></script>
+  <script src="js/summary.js"></script>
+  <script src="js/crosstab.js"></script>
+  <script src="js/groupby.js"></script>
+  <script src="js/viz.js"></script>
+  <script src="js/stats_qa.js"></script>
+  <script src="js/sql_labs.js"></script><script src="js/ml_lab.js"></script><script src="js/workflow_defs.js"></script><script src="js/workflow_graph.js"></script><script src="js/workflow.js"></script>
+  <script src="js/ide_files.js"></script>
+  <script src="js/ide_highlight.js"></script>
+  <script src="js/ide_editor.js"></script>
+  <script src="js/ide_chrome.js"></script>
+  <script src="js/transform.js"></script>
+  <script src="js/merge.js"></script>
+  <script src="js/converter.js"></script>
+  <script src="js/project.js"></script>
+  <script src="js/main.js"></script>
+</body>
+
+</html>

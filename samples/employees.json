@@ -1,0 +1,20 @@
+[
+  {"emp_id": "E001", "name": "Andi Pratama", "department": "Engineering", "role": "Staff Engineer", "city": "Jakarta", "experience_yrs": 8, "salary_idr_m": 32.5, "performance_score": 4.8, "remote": true},
+  {"emp_id": "E002", "name": "Budi Santoso", "department": "Engineering", "role": "Backend Engineer", "city": "Bandung", "experience_yrs": 5, "salary_idr_m": 22.0, "performance_score": 4.5, "remote": true},
+  {"emp_id": "E003", "name": "Citra Lestari", "department": "Data", "role": "Data Scientist", "city": "Jakarta", "experience_yrs": 6, "salary_idr_m": 27.5, "performance_score": 4.9, "remote": true},
+  {"emp_id": "E004", "name": "Dewi Anggraini", "department": "Product", "role": "Product Manager", "city": "Jakarta", "experience_yrs": 7, "salary_idr_m": 29.0, "performance_score": 4.6, "remote": false},
+  {"emp_id": "E005", "name": "Eko Wijaya", "department": "Engineering", "role": "Rust Engineer", "city": "Surabaya", "experience_yrs": 4, "salary_idr_m": 21.5, "performance_score": 4.7, "remote": true},
+  {"emp_id": "E006", "name": "Fitri Handayani", "department": "Design", "role": "Lead UI/UX", "city": "Bandung", "experience_yrs": 6, "salary_idr_m": 24.0, "performance_score": 4.7, "remote": true},
+  {"emp_id": "E007", "name": "Gilang Ramadhan", "department": "Data", "role": "Data Engineer", "city": "Yogyakarta", "experience_yrs": 3, "salary_idr_m": 16.5, "performance_score": 4.3, "remote": true},
+  {"emp_id": "E008", "name": "Hana Permata", "department": "Marketing", "role": "Growth Lead", "city": "Jakarta", "experience_yrs": 5, "salary_idr_m": 20.0, "performance_score": 4.4, "remote": false},
+  {"emp_id": "E009", "name": "Irwan Setiawan", "department": "Engineering", "role": "DevOps Engineer", "city": "Jakarta", "experience_yrs": 7, "salary_idr_m": 28.0, "performance_score": 4.6, "remote": false},
+  {"emp_id": "E010", "name": "Joko Susilo", "department": "Finance", "role": "Financial Analyst", "city": "Surabaya", "experience_yrs": 4, "salary_idr_m": 15.5, "performance_score": 4.2, "remote": false},
+  {"emp_id": "E011", "name": "Kartika Sari", "department": "Data", "role": "ML Engineer", "city": "Bandung", "experience_yrs": 5, "salary_idr_m": 25.0, "performance_score": 4.8, "remote": true},
+  {"emp_id": "E012", "name": "Lukman Hakim", "department": "Product", "role": "Product Analyst", "city": "Jakarta", "experience_yrs": 3, "salary_idr_m": 16.0, "performance_score": 4.1, "remote": true},
+  {"emp_id": "E013", "name": "Maya Putri", "department": "Design", "role": "Product Designer", "city": "Bali", "experience_yrs": 4, "salary_idr_m": 18.5, "performance_score": 4.5, "remote": true},
+  {"emp_id": "E014", "name": "Nugroho Adi", "department": "Engineering", "role": "Frontend Engineer", "city": "Yogyakarta", "experience_yrs": 2, "salary_idr_m": 13.5, "performance_score": 4.0, "remote": true},
+  {"emp_id": "E015", "name": "Olivia Tan", "department": "Marketing", "role": "Performance Marketer", "city": "Jakarta", "experience_yrs": 4, "salary_idr_m": 17.0, "performance_score": 4.4, "remote": false},
+  {"emp_id": "E016", "name": "Putra Mahendra", "department": "Data", "role": "BI Analyst", "city": "Surabaya", "experience_yrs": 2, "salary_idr_m": 12.5, "performance_score": 4.2, "remote": false},
+  {"emp_id": "E017", "name": "Rina Kusuma", "department": "Finance", "role": "Finance Manager", "city": "Jakarta", "experience_yrs": 9, "salary_idr_m": 31.0, "performance_score": 4.7, "remote": false},
+  {"emp_id": "E018", "name": "Satria Wibowo", "department": "Engineering", "role": "Principal Architect", "city": "Jakarta", "experience_yrs": 11, "salary_idr_m": 42.0, "performance_score": 4.9, "remote": true}
+]

@@ -1,0 +1,33 @@
+# Rust / Cargo build outputs
+/target/
+**/*.rs.bk
+*.pdb
+
+# Tauri bundle / installer artifacts
+/src-tauri/target/
+/gen/
+*.msi
+*.nsis
+*.AppImage
+*.deb
+*.dmg
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs & temporary / local user data
+*.log
+tmp/
+temp/
+*.tmp
+*.bak
+
+# Local user project files (keep sample templates if any under samples/)
+*.rlab
